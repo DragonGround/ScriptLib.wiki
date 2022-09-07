@@ -1,1 +1,1 @@
-Welcome to the ScriptLib wiki!
+Welcome to the OneJS wiki!
