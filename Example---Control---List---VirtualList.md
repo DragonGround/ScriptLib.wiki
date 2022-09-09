@@ -1,5 +1,11 @@
 **From Singtaa Discord**
 
+> Working rendering 10000 items in a virtualized list purely in JS.
+> Still ~200 FPS while scrolling on my 2015 Macbook Pro
+
+> original code taken from https://github.com/developit/preact-virtual-list/blob/master/src/index.js (edited)
+
+
 * Definition
 ```typescript
 import { Dom } from "OneJS/Dom";
