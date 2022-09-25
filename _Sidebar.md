@@ -1,3 +1,3 @@
 * Examples
-  * [[Controls|Controls]]
+  * [[JS Controls|JSControls]]
      * [[Virtual List|Example---Control---List---VirtualList]]
