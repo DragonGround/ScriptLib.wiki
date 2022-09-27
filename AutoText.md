@@ -1,5 +1,7 @@
 ![](https://media.discordapp.net/attachments/971963260704260146/1023425669109133312/hey.gif)
 
+https://answers.unity.com/questions/1865976/ui-toolkit-text-best-fit.html
+
 ```ts
 import { Dom } from "OneJS/Dom"
 import { h, render } from "preact"
