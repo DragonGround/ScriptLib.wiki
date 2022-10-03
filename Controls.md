@@ -7,7 +7,7 @@ To access the VisualElement, create a 'ref' reference to the Element, then typec
 const tfref = useRef<Dom>();
 
 function onEvent(){
-  const tf = tfref.current.ve as TextField.
+  const tf = tfref.current.ve as TextField;
   log(tf.text);
 }
 
