@@ -1,15 +1,17 @@
 Under ScriptEngine's INTEROP section, make sure to set the Objects mapping for "uwr".
 
 ```ts
+// TS/JS
 var uwr = require("uwr") // This is the exposed UnityWebRequestUsage object
 
-uwr.GetTextFromUri("https://www.google.com", (text: string) => {
+uwr.GetTextFromUri("https://www.google.com", (text) => {
     log(text)
 })
 
 ```
 
 ```cs
+// C#
 using System;
 using System.Collections;
 using UnityEngine;
