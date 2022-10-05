@@ -1,7 +1,5 @@
 Port of the original [Preact/signals ToDo example Playground](https://preactjs.com/repl?example=todo-list-signals)
 
-Note: **completedCount** does not work.
-
 ```typescript
 import { h, render } from "preact"
 import { signal, computed } from "preact/signals";
@@ -45,7 +43,7 @@ const TodoList = () => {
                 <div class="flex-row">
               <toggle
                 value={todo.completed}
-                onInput={() => {
+                onValueChanged={() => {
                   todo.completed = !todo.completed
                   todos.value = [...todos.value];
                 }}
