@@ -1,3 +1,6 @@
+Port of the original [Preact/signals ToDo example Playground](https://preactjs.com/repl?example=todo-list-signals)
+
+Note: **completedCount** does not work.
 
 ```typescript
 import { h, render } from "preact"
