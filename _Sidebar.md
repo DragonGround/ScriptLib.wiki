@@ -1,3 +1,4 @@
+* [[Home|Home]]
 * Examples
   * [[Controls|Controls]]
      * [[AutoText|AutoText]]
