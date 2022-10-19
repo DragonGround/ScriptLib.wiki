@@ -1,3 +1,5 @@
+![cpu50ms](https://user-images.githubusercontent.com/666527/196809223-d1e4f4f0-280b-49ba-8e86-aceda434d3c0.gif)
+
 ```typescript
 import { h, render } from "preact"
 import { signal, Signal } from "preact/signals";
