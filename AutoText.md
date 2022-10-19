@@ -57,7 +57,9 @@ const App = () => {
 render(<App />, document.body)
 ```
 
-Another example based on a `textfield`:
+The `dirtyCount` and `opacity` usage is to get rid of the 1-frame flicker that may happen during resizing. This is because both Preact and UI Toolkit re-rendering has a 1 frame delay.
+
+Here's another example based on a `textfield`:
 
 ![](https://media.discordapp.net/attachments/971963260704260146/1031709398009135134/inputtextautosize.gif)
 
