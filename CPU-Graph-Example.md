@@ -1,4 +1,4 @@
-![cpu50ms](https://user-images.githubusercontent.com/666527/196809223-d1e4f4f0-280b-49ba-8e86-aceda434d3c0.gif)
+https://user-images.githubusercontent.com/666527/196809347-29072987-94d2-4481-91c7-7dcfbd60e70d.mp4
 
 ```typescript
 import { h, render } from "preact"
