@@ -59,6 +59,7 @@ render(<App />, document.body)
 
 Another example based on a `textfield`:
 
+![](https://media.discordapp.net/attachments/971963260704260146/1031709398009135134/inputtextautosize.gif)
 
 ```typescript
 import { Dom } from "OneJS/Dom"
