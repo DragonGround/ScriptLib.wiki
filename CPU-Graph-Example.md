@@ -20,8 +20,8 @@ export class PerformanceManager {
 
     data: Signal<number[]>;
 
-    lastUsage : TimeSpan;
-    lastTime : DateTime;
+    lastUsage : number;
+    lastTime : number;
 
     procCount : number;
 
@@ -43,8 +43,8 @@ export class PerformanceManager {
         if( this.id != null ) return;
         this.proc = GetCurrentProcess();
         if( this.proc != null ){
-            this.lastTime = DateTime.UtcNow;            
-            this.lastUsage = this.proc.TotalProcessorTime;
+            this.lastTime = performance.now();  
+            this.lastUsage = this.proc.TotalProcessorTime.TotalMilliseconds;
             this.id = setInterval( () => this.onUpdate(), this.timeout );
             return true;
         }else{
@@ -59,14 +59,15 @@ export class PerformanceManager {
         }
         const p = this.proc;
         p.Refresh();
-        var curTime = DateTime.UtcNow;
-        var curUsage = p.TotalProcessorTime;
-        var cpuUsedMs = (curUsage.Subtract(this.lastUsage)).TotalMilliseconds;
-        var totalMsPassed = this.timeout;//(curTime.Subtract(this.lastTime)).TotalMilliseconds;
+        var curTime = performance.now();
+        var curUsage = p.TotalProcessorTime.TotalMilliseconds;
+        var cpuUsedMs = curUsage - this.lastUsage;
+        var totalMsPassed = curTime - this.lastTime;
         var cpuUsageTotal = cpuUsedMs / (this.procCount * totalMsPassed);
         this.lastUsage = curUsage;
         this.lastTime = curTime;
         let pct = (cpuUsageTotal * 100.0);
+        log( pct );
         return pct;
     }
     stop() {
@@ -160,9 +161,6 @@ const Graph = (props:GraphProps) => {
 }
 
 const Performance = (props:any) => {
-    const elems = PERFMAN.data.value.map( d => {
-        return (<div>{d}</div>)
-    });
     return (<div style={{...props.style, width: "275px", height: "300px" }} class="bg-white block p-6 rounded-lg shadow-lg max-w-sm">
         <h5 class="text-gray-900 text-xl leading-tight font-medium mb-2">CPU</h5>
         <Graph data={PERFMAN.data} lineWidth={5} style={{width:"100%", height:"100%"}}/>
@@ -172,5 +170,6 @@ const Performance = (props:any) => {
 PERFMAN.start();
 
 render(<Performance />, document.body)
+
 
 ```
