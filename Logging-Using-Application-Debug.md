@@ -1,3 +1,7 @@
+For use with a virtual list or equivalent. 
+
+TODO - log type support, files, etc.
+
 ```typescript
 import { Application, LogCallback, LogType } from "UnityEngine";
 import { h} from "preact"
