@@ -20,7 +20,7 @@ const App = () => {
 
     return (
         <div class="w-full h-full justify-center items-center">
-            <div class="w-full h-5/6 flex flex-row bg-white p-4">
+            <div class="w-full h-5/6 flex flex-row bg-white">
                 {activeTab === "tab1" ?
                     tab1() : null}
                 {activeTab === "tab2" ?
@@ -31,7 +31,7 @@ const App = () => {
             <div class="w-full h-1/6 flex flex-row">
                 <div class="flex-auto h-full"> <button class="h-full unity-text-element unity-button text-4xl" text="Tab 1" onClick={() => setActiveTab("tab1")}></button></div>
                 <div class="flex-auto h-full"> <button class="h-full unity-text-element unity-button text-4xl" text="Tab 2" onClick={() => setActiveTab("tab2")}></button></div>
-                <div class="flex-auto h-full"> <button class="h-full unity-text-element unity-button text-4xl" text="Tab 3" onClick={() => setActiveTab("tab2")}></button></div>
+                <div class="flex-auto h-full"> <button class="h-full unity-text-element unity-button text-4xl" text="Tab 3" onClick={() => setActiveTab("tab3")}></button></div>
             </div>
         </div>
     )
