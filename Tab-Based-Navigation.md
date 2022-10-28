@@ -20,7 +20,7 @@ const App = () => {
 
     return (
         <div class="w-full h-full justify-center items-center">
-            <div class="w-full h-5/6 flex flex-row bg-blue-700 p-4">
+            <div class="w-full h-5/6 flex flex-row bg-white p-4">
                 {activeTab === "tab1" ?
                     tab1() : null}
                 {activeTab === "tab2" ?
