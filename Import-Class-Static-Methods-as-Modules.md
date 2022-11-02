@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/666527/199600630-03a17640-fc8c-45af-8df0-ddf3500404d1.png)
+![image](https://user-images.githubusercontent.com/666527/199600682-b0bfe1ce-28a1-42ea-9711-ef6962527b1f.png)
 
 ```typescript
 declare module "math" {
