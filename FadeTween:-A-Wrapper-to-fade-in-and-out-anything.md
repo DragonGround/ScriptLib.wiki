@@ -50,43 +50,64 @@ let tweenedOpacity = { value: 0 };
 let fadeInTween: Tween<{ value: number }>;
 let waitTween: Tween<{ value: number }>;
 let fadeOutTween: Tween<{ value: number }>;
-
+let currentFadeDuration = 0;
+let currentWaitTime = 0;
 export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOut?: Function, fadeDuration?: number, waitTime?: number }) => {
 
     const divRef = useRef<Dom>();
 
+    // Fade is already running
     if (typeof fadeInTween !== "undefined") {
-        fadeInTween.stop();
+
+        // Fade duration or wait time changed. Need to restart the fade
+        if (currentFadeDuration !== props.fadeDuration || currentWaitTime !== props.waitTime) {
+            fadeInTween.stopChainedTweens();
+            waitTween.stopChainedTweens();
+            fadeOutTween.stopChainedTweens();
+
+            fadeInTween.stop();
+            waitTween.stop();
+            fadeOutTween.stop();
+
+            fadeInTween = undefined;
+            waitTween = undefined;
+            fadeOutTween = undefined;
+        }
     }
 
 
-    // Fade in tween (Will call onFadeIn when complete & updates opacity style onUpdate)
-    fadeInTween = new Tween(tweenedOpacity).to({ value: 1 }, props.fadeDuration || 700)
-        .onUpdate(() => {
-            divRef.current.style.opacity = tweenedOpacity.value.toString();
-        })
-        .onComplete(() => {
-            if (props.onFadeIn) {
-                props.onFadeIn();
-            }
-        });
+    if (typeof fadeInTween === "undefined") {
+        currentFadeDuration = props.fadeDuration;
+        currentWaitTime = props.waitTime;
 
-    // Wait tween (Just a delay)
-    waitTween = new Tween(tweenedOpacity).delay(props.waitTime || 0);
+        // Fade in tween (Will call onFadeIn when complete & updates opacity style onUpdate)
+        fadeInTween = new Tween(tweenedOpacity).to({ value: 1 }, props.fadeDuration ? props.fadeDuration : 700)
+            .onUpdate(() => {
+                divRef.current.style.opacity = tweenedOpacity.value.toString();
+            })
+            .onComplete(() => {
+                if (props.onFadeIn) {
+                    props.onFadeIn();
+                }
+            });
 
-    // Fade out tween (Will call onFadeOut when complete & updates opacity style onUpdate)
-    fadeOutTween = new Tween(tweenedOpacity).to({ value: 0 }, props.fadeDuration || 700)
-        .onUpdate(() => {
-            divRef.current.style.opacity = tweenedOpacity.value.toString();
-        })
-        .onComplete(() => {
-            if (props.onFadeOut) {
-                props.onFadeOut();
-            }
-        });
+        // Wait tween (Just a delay)
+        waitTween = new Tween(tweenedOpacity).delay(props.waitTime ? props.waitTime : 0);
+
+        // Fade out tween (Will call onFadeOut when complete & updates opacity style onUpdate)
+        fadeOutTween = new Tween(tweenedOpacity).to({ value: 0 }, props.fadeDuration ? props.fadeDuration : 700)
+            .onUpdate(() => {
+                divRef.current.style.opacity = tweenedOpacity.value.toString();
+            })
+            .onComplete(() => {
+                if (props.onFadeOut) {
+                    props.onFadeOut();
+                }
+            });
 
 
-    fadeInTween.chain(waitTween.chain(fadeOutTween.chain(fadeInTween))).start();
+        fadeInTween.chain(waitTween.chain(fadeOutTween.chain(fadeInTween))).start();
+    }
 
     return (
         <div ref={divRef}>
