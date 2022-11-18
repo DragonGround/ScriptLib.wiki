@@ -56,8 +56,7 @@ export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOu
     const divRef = useRef<Dom>();
 
     if (typeof fadeInTween !== "undefined") {
-        fadeInTween.stopChainedTweens();
-        fadeInTween.stop()
+        fadeInTween.stop();
     }
 
 
