@@ -106,7 +106,11 @@ export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOu
             });
 
 
-        fadeInTween.chain(waitTween.chain(fadeOutTween.chain(fadeInTween))).start();
+        if (currentWaitTime > 0) {
+            fadeInTween.chain(waitTween.chain(fadeOutTween.chain(fadeInTween))).start();
+        } else {
+            fadeInTween.chain(fadeOutTween.chain(fadeInTween)).start();
+        }
     }
 
     return (
