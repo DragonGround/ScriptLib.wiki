@@ -9,6 +9,13 @@ FadeTween is a simple component that wraps three Tweens: ``FadeIn``, ``WaitTime`
 The code to create this example (AnnouncementText), is:
 
 ```typescript
+const texts = [
+    "This is a test",
+    "This is another test",
+    "This is a third test",
+    "This is a fourth test",
+    "This is a fifth test",
+];
 export const AnnouncementText = () => {
 
     const [currentText, setCurrentText] = useState(texts[0]);
