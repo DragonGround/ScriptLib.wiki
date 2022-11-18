@@ -1,6 +1,6 @@
 # About
 
-FadeTween is a simple component that wraps three Tweens: ``FadeIn``, ``WaitTime`` and ``FadeOut``. Those Tweens then are called in order and repeated forever, so you can create an effect like this:
+FadeTween is a simple component that wraps three Tweens: ``FadeIn``, ``WaitTime`` and ``FadeOut``. Those Tweens are called in order and repeated forever, so you can create an effect like this:
 
 ![fadeTween example](https://user-images.githubusercontent.com/7773130/202728231-81065c83-c824-474e-a9ab-13a69b873d0a.gif)
 
