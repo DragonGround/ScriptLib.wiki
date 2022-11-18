@@ -42,8 +42,9 @@ export const AnnouncementText = () => {
 ```typescript
 import { Dom } from "OneJS/Dom";
 import { h } from "preact";
+import { useEffect } from "preact/hooks";
 import { useRef } from "preact/hooks";
-import { Tween } from "tweenjs/tween";
+import { Tween, update } from "tweenjs/tween";
 
 let tweenedOpacity = { value: 0 };
 
@@ -56,24 +57,42 @@ export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOu
 
     const divRef = useRef<Dom>();
 
+
+    const stopAllTweens = () => {
+        if (fadeInTween) {
+            fadeInTween.stopChainedTweens();
+            fadeInTween.stop();
+        }
+        if (waitTween) {
+            waitTween.stopChainedTweens();
+            waitTween.stop();
+        }
+        if (fadeOutTween) {
+            fadeOutTween.stopChainedTweens();
+            fadeOutTween.stop();
+        }
+
+        fadeInTween = undefined;
+        waitTween = undefined;
+        fadeOutTween = undefined;
+    }
+
+    useEffect(() => {
+        return () => {
+            stopAllTweens();
+        }
+    }, []);
+
     // Fade is already running
     if (typeof fadeInTween !== "undefined") {
 
         // Fade duration or wait time changed. Need to restart the fade
         if (currentFadeDuration !== props.fadeDuration || currentWaitTime !== props.waitTime) {
-            fadeInTween.stopChainedTweens();
-            waitTween.stopChainedTweens();
-            fadeOutTween.stopChainedTweens();
-
-            fadeInTween.stop();
-            waitTween.stop();
-            fadeOutTween.stop();
-
-            fadeInTween = undefined;
-            waitTween = undefined;
-            fadeOutTween = undefined;
+            stopAllTweens();
         }
     }
+
+
 
 
     if (typeof fadeInTween === "undefined") {
@@ -119,6 +138,12 @@ export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOu
         </div>
     )
 }
+
+function animate(time) {
+    requestAnimationFrame(animate)
+    update(time)
+}
+requestAnimationFrame(animate);
 ```
 
 3- Use it like this:
