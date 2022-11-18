@@ -59,7 +59,6 @@ export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOu
         // Fade in tween (Will call onFadeIn when complete & updates opacity style onUpdate)
         fadeInTween = new Tween(tweenedOpacity).to({ value: 1 }, props.fadeDuration || 700)
             .onUpdate(() => {
-                log('onUpdate - FadeIn');
                 divRef.current.style.opacity = tweenedOpacity.value.toString();
             })
             .onComplete(() => {
@@ -70,16 +69,13 @@ export const FadeTween = (props: { children?: any, onFadeIn?: Function, onFadeOu
 
         // Wait tween (Just a delay)
         waitTween = new Tween(tweenedOpacity).delay(props.waitTime || 0).onComplete(() => {
-            log('onComplete - Wait');
         });
 
         // Fade out tween (Will call onFadeOut when complete & updates opacity style onUpdate)
         fadeOutTween = new Tween(tweenedOpacity).to({ value: 0 }, props.fadeDuration || 700)
             .onStart(() => {
-                log('onStart - FadeOut');
             })
             .onUpdate(() => {
-                log('onUpdate - FadeOut');
                 divRef.current.style.opacity = tweenedOpacity.value.toString();
             })
             .onComplete(() => {
