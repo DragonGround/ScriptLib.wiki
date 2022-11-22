@@ -42,7 +42,7 @@ export const SplashScreen = () => {
     // Callback once per LateUpdate()
     const unsubscribe = useUnityUpdate(() => {
         if(Input.GetKeyDown(KeyCode.A) {
-              router.NavigateTo('/main-menu');
+              // Do something
         }
     });
 
