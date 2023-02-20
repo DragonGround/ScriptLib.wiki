@@ -1,1 +1,1 @@
-[OneJS](https://onejs.com/intro)
+[OneJS Website](https://onejs.com/intro)
