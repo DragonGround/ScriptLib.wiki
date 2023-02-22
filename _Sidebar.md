@@ -3,7 +3,9 @@
   * [AutoText](AutoText)
   * [VirtualList](VirtualList)
   * [FadeTween](FadeTween)
-  * [useUnityUpdate() Hook](useUnityUpdate-Hook)
 * Examples
   * [Async/Await with C# Task](Async-Await-with-C%23-Task)
   * [UnityWebRequest Example](UnityWebRequest-Example)
+  * [useUnityUpdate() Hook](useUnityUpdate-Hook)
+  * [Simple Modal](Simple-Modal-Example)
+  * [ToDo List with Signals](ToDo-List-with-Signals)
