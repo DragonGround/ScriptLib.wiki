@@ -7,6 +7,7 @@
 
 
 * Definition
+
 ```ts
 import { Dom } from "OneJS/Dom";
 import { Component, h } from "preact"
