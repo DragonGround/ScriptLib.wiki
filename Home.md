@@ -1,4 +1,4 @@
-This is the Community Wiki for [OneJS](https://onejs.com). It's hosted on Github and also mirrored at [onejs.com/wiki](https://onejs.com/wiki). Anyone can make edits to [this wiki on Github](https://github.com/DragonGround/ScriptLib/wiki).
+This is the Community Wiki for [OneJS](https://onejs.com). It's hosted on Github and also mirrored at [onejs.com/wiki](https://onejs.com/wiki). Anyone can make edits to [this wiki on Github](https://github.com/DragonGround/ScriptLib/wiki). Changes will be reflected on [onejs.com/wiki](https://onejs.com/wiki) within a couple of minutes.
 
 ![pixel-cells](https://user-images.githubusercontent.com/666527/220494418-a871e66a-694d-4133-9539-6883d37cad1b.png)
 
