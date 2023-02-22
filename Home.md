@@ -2,7 +2,7 @@ This is the Community Wiki for [OneJS](https://onejs.com). It's hosted on Github
 
 ![pixel-cells](https://user-images.githubusercontent.com/666527/220494418-a871e66a-694d-4133-9539-6883d37cad1b.png)
 
-This is very much a work in progress. We encourage everyone to share snippets, custom controls, and other examples they may find useful for others to know. Also, if you would like to see more examples on various topics, feel free to request them on our Discord.
+This is very much a work in progress. We encourage everyone to share snippets, custom controls, and other examples they may find helpful for the community. Also, if you would like to see more examples on various topics, feel free to request them on our Discord.
 
 We don't have a convention guide at this point (we will if things become too messy). But couple things are worth mentioning:
 
