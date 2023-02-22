@@ -1,3 +1,5 @@
+![pixel-cells](https://user-images.githubusercontent.com/666527/220494418-a871e66a-694d-4133-9539-6883d37cad1b.png)
+
 This is the Community Wiki for [OneJS](https://onejs.com). It's hosted on Github and also mirrored at [onejs.com/wiki](https://onejs.com/wiki). Anyone can make edits to [this wiki on Github](https://github.com/DragonGround/ScriptLib/wiki).
 
 This is very much a work in progress. We encourage everyone to share snippets, custom controls, and other examples they may find useful for others to know. Also, if you would like to see more examples on various topics, feel free to request them on our Discord.
