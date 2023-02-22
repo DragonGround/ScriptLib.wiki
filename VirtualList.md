@@ -7,7 +7,7 @@
 
 
 * Definition
-```typescript
+```ts
 import { Dom } from "OneJS/Dom";
 import { Component, h } from "preact"
 import { useState, useEffect, useRef, useReducer } from "preact/hooks";
@@ -80,7 +80,7 @@ export const VirtualList = (props: Props) => {
 
 * Usage
 
-```typescript
+```ts
 import { h, render } from "preact"
 import { VirtualList } from "VirtualList"
 
