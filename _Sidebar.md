@@ -8,4 +8,5 @@
   * [UnityWebRequest Example](UnityWebRequest-Example)
   * [useUnityUpdate() Hook](useUnityUpdate-Hook)
   * [Simple Modal](Simple-Modal-Example)
+  * [Simple Draggable](Simple-Draggables)
   * [ToDo List with Signals](ToDo-List-with-Signals)
