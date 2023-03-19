@@ -9,4 +9,5 @@
   * [useUnityUpdate() Hook](useUnityUpdate-Hook)
   * [Simple Modal](Simple-Modal-Example)
   * [Simple Draggable](Simple-Draggables)
+  * [SVG Masking](SVG-Masking)
   * [ToDo List with Signals](ToDo-List-with-Signals)
