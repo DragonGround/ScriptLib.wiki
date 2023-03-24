@@ -1,3 +1,5 @@
+Toggle using the Space key.
+
 ```tsx
 import { render, h } from "preact"
 import { useState } from "preact/hooks"
