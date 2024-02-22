@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Gotchas](Gotchas)
 * [Controls](Controls)
   * [AutoText](AutoText)
   * [VirtualList](VirtualList)
