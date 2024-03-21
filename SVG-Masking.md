@@ -52,6 +52,7 @@ render(<App />, document.body)
 Ease-of-Use Functional Component based on above example
 ```tsx
 export interface MaskParams{image, path:Vector2[]}
+
 export const MaskedImage=({image, path}:MaskParams)=>{
     var maskInstance = ScriptableObject.CreateInstance(VectorImage)
     var mask = new Painter2D()
@@ -85,6 +86,6 @@ var maskPath:Vector2[]=[
     ]
 
 //Implement Like this (if you want to change dimensions, style a div around it or implement a style property in its params)
-//<MaskedImage image={axeImage} mask={maskPath}/>)
+render(<MaskedImage image={axeImage} mask={maskPath}/>, document.body)
 ```
 
