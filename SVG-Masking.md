@@ -50,7 +50,7 @@ render(<App />, document.body)
 ```
 
 Ease-of-Use Functional Component based on above example
-```
+```tsx
 export interface MaskParams{image, path:Vector2[]}
 export const MaskedImage=({image, path}:MaskParams)=>{
     var maskInstance = ScriptableObject.CreateInstance(VectorImage)
