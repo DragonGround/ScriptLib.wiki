@@ -48,3 +48,43 @@ const App = () => {
 
 render(<App />, document.body)
 ```
+
+Ease-of-Use Functional Component based on above example
+```
+export interface MaskParams{image, path:Vector2[]}
+export const MaskedImage=({image, path}:MaskParams)=>{
+    var maskInstance = ScriptableObject.CreateInstance(VectorImage)
+    var mask = new Painter2D()
+    drawMask(mask)
+    mask.SaveToVectorImage(maskInstance)
+    
+    function drawMask(mask:Painter2D){
+        mask.BeginPath()
+        path.map((pos, index)=>index == 0 ? mask.MoveTo(pos) : mask.LineTo(pos))
+        mask.ClosePath()
+        mask.Fill()
+    }
+    
+    return(
+        <div style={{backgroundImage: maskInstance, width:"100%", height:"100%", overflow:"Hidden"}}>    
+            <div style={{width:"100%", height:"100%", backgroundImage:image}}/>
+        </div>
+    )
+}
+
+//Define a path like this
+var maskPath:Vector2[]=[
+        new Vector2(9,0), 
+        new Vector2(96,0), 
+        new Vector2(100, 4),
+        new Vector2(100, 91),
+        new Vector2(91, 100),
+        new Vector2(4, 100),
+        new Vector2(0, 96),
+        new Vector2(0, 9)
+    ]
+
+//Implement Like this (if you want to change dimensions, style a div around it or implement a style property in its params)
+//<MaskedImage image={axeImage} mask={maskPath}/>)
+```
+
